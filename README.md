@@ -59,6 +59,18 @@ TLS defaults to enabled for remote hosts and disabled for localhost/loopback. Se
 
 **Use read-only MongoDB credentials for every profile.** Grant the built-in `read` role only on the required databases and enable MongoDB access control. This server exposes no writes, but database permissions are the independent backstop. Keep credentials out of version control and restrict access to the configuration file.
 
+### Create a read-only user
+
+From a checkout, an administrator can run `scripts/create-reader-user.sh` (run it yourself, not through this MCP). It needs mongosh and openssl. It creates a user with only the `read` role on the databases you name, checks that the new login has exactly those roles, and writes a random password to a new mode-600 file. Nothing secret is printed:
+
+```bash
+MONGO_ADMIN_PASSWORD=... scripts/create-reader-user.sh --db inventory \
+  --password-file ~/.mongo-readonly/inventory.pw \
+  'mongodb://admin@127.0.0.1:27017/?authSource=admin&directConnection=true' readonly_user
+```
+
+Then set the profile's `username`, `password` (from the file), and `authSource` (the first `--db`, or `--auth-db`). Use `--reuse-password` to give the same user the same password in another environment, and `--reset` to give an existing user a new password and roles. Run `--help` for all options. MongoDB hashes the password on the server, so connect over TLS or a trusted tunnel.
+
 ## MCP server
 
 ```bash
