@@ -1,6 +1,6 @@
 {
   "name": "mongo-readonly-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only MongoDB MCP server and CLI with named connections to multiple hosts, ports, and databases.",
   "type": "module",
   "repository": {

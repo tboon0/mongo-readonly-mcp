@@ -9,14 +9,14 @@ Query databases on different hosts and ports without registering a separate MCP 
 Requires Node.js 22.12 or later. Install the published server and CLI:
 
 ```bash
-npm install -g mongo-readonly-mcp@0.1.0
+npm install -g mongo-readonly-mcp@0.1.1
 mongo-readonly-mcp --help
 ```
 
 Or run the MCP server without a global installation:
 
 ```bash
-npx --yes mongo-readonly-mcp@0.1.0 serve
+npx --yes mongo-readonly-mcp@0.1.1 serve
 ```
 
 The source-build examples below use `node dist/index.js`; substitute `mongo-readonly-mcp` when using the installed package.
@@ -77,7 +77,7 @@ Then set the profile's `username`, `password` (from the file), and `authSource` 
 node dist/index.js serve
 ```
 
-For the npm package, register `npx` as the command with arguments `["--yes", "mongo-readonly-mcp@0.1.0", "serve"]` and set `MONGO_READONLY_PROFILES` to your absolute configuration path.
+For the npm package, register `npx` as the command with arguments `["--yes", "mongo-readonly-mcp@0.1.1", "serve"]` and set `MONGO_READONLY_PROFILES` to your absolute configuration path.
 
 Alternatively, register the local build with your MCP client, using absolute paths:
 

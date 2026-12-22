@@ -30,7 +30,7 @@ async function tool(handler: () => Promise<unknown>) {
 }
 
 export function createServer(): McpServer {
-  const server = new McpServer({ name: "mongo-readonly-mcp", version: "0.1.0" });
+  const server = new McpServer({ name: "mongo-readonly-mcp", version: "0.1.1" });
 
   server.registerTool("mongo_list_profiles", {
     description: "List named MongoDB connections with host, port, and database; no credentials.",
