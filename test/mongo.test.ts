@@ -57,4 +57,20 @@ describe("MongoDB connection security", () => {
     }
     expect(mocks.constructor).toHaveBeenCalledTimes(6);
   });
+
+  it("closes a client after 60 idle seconds, counted from its last use", async () => {
+    vi.useFakeTimers();
+    try {
+      const original = await getClient(profile);
+      await vi.advanceTimersByTimeAsync(59_000);
+      expect(await getClient(profile)).toBe(original);
+      await vi.advanceTimersByTimeAsync(59_000);
+      expect(mocks.clients[0].close).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(mocks.clients[0].close).toHaveBeenCalledTimes(1);
+      expect(await getClient(profile)).not.toBe(original);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

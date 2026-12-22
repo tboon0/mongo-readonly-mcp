@@ -20,7 +20,7 @@ A read-only MongoDB MCP server and CLI sharing one core. Named profiles select i
 
 - `types.ts`: `Profile`, `Config`, and `ReadOptions`.
 - `config.ts`: Zod-validated YAML. Search `$MONGO_READONLY_PROFILES`, `./profiles.yaml`, then `~/.mongo-readonly/profiles.yaml`; use the first existing file. Merge defaults into each profile. Expand a leading `~` in config paths. Unknown keys, including obsolete write settings, are stripped.
-- `mongo.ts`: URL-encoded credentials and database, `authSource` (or `auth_db`, or database), `directConnection=true`. Cache clients by a hash of the full effective URI (including credentials) and connection options (including TLS and CA settings), not by profile name. Profiles with identical effective connections share a client. Close clients after CLI calls.
+- `mongo.ts`: URL-encoded credentials and database, `authSource` (or `auth_db`, or database), `directConnection=true`. Cache clients by a hash of the full effective URI (including credentials) and connection options (including TLS and CA settings), not by profile name. Profiles with identical effective connections share a client. Close clients after CLI calls and after 60 idle seconds.
 - `read.ts`: `find`, `findOne`, `count`, `aggregate`, `distinct`, `listCollections`, `collStats`. Support filtering, sorting, projection, and pagination as appropriate. Validate limits in the shared core so both frontends are protected.
 - `json.ts`: parse JSON, ObjectId shell syntax, ObjectId/UUID/Binary/Date wrappers, and mask errors.
 
